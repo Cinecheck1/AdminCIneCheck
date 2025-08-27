@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cine Check - Área Administrativa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #B22222, #E06C6C); /* vermelho um pouco mais intenso */
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .bemvindo {
+      margin-bottom: 30px;
+      font-size: 22px;
+      font-family: 'Roboto Slab', serif;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.25);
+    }
+
+    select {
+      width: 80px;
+      padding: 12px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      background: rgba(255,255,255,0.9);
+      color: #A52A2A;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      background: #000; /* preto */
+      color: #fff; /* branco */
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #333; /* hover mais claro */
+      transform: scale(1.05);
+    }
+
+    .ingresso {
+      margin: 30px auto 0 auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      width: 300px;
+      transition: all 0.3s ease;
+    }
+
+    .ingresso.show {
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      0% {opacity: 0; transform: translateY(-10px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    .resumo {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 10px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .resumo h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .resumo p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cine Check - Área Administrativa</h1>
+  <div class="bemvindo">Bem-vindo, Administrador!</div>
+
+  <label>Fileira:</label>
+  <select id="fileira">
+    <option value="A">A</option>
+    <option value="B">B</option>
+    <option value="C">C</option>
+    <option value="D">D</option>
+    <option value="E">E</option>
+    <option value="F">F</option>
+  </select>
+
+  <label>Número:</label>
+  <select id="numero">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10</option>
+  </select>
+
+  <br>
+  <button onclick="gerarIngresso()">Gerar Ingresso</button>
+
+  <div class="ingresso" id="ingresso"></div>
+
+  <div class="resumo">
+    <h3>Resumo do dia</h3>
+    <p id="ultimo-assento">Último assento gerado: -</p>
+    <p id="total-gerados">Total de ingressos gerados: 0</p>
+  </div>
+
+  <script>
+    const senhas = {
+      A: ["A1972","A4821","A3950","A8643","A1029","A5738","A6401","A9184","A2573","A7310"],
+      B: ["B5823","B9137","B4062","B1785","B3649","B8204","B6951","B2478","B5306","B8912"],
+      C: ["C4309","C1572","C8620","C3947","C7105","C6284","C9513","C2036","C8471","C5169"],
+      D: ["D6092","D8347","D1758","D4926","D3810","D7643","D9201","D5386","D4179","D2865"],
+      E: ["E3718","E5942","E8601","E2475","E6139","E9058","E4280","E1376","E7924","E6503"],
+      F: ["F2849","F7301","F5196","F8642","F9037","F1428","F6750","F3915","F0587","F8264"]
+    };
+
+    let ultimoAssento = "";
+    let totalGerados = 0;
+
+    function gerarIngresso() {
+      const fileira = document.getElementById("fileira").value;
+      const numero = parseInt(document.getElementById("numero").value);
+
+      const senha = senhas[fileira][numero - 1];
+      ultimoAssento = fileira + numero;
+      totalGerados++;
+
+      const ingresso = document.getElementById("ingresso");
+      ingresso.innerHTML = `
+        <h2>🎟️ Ingresso</h2>
+        <p><strong>Assento:</strong> ${ultimoAssento}</p>
+        <p><strong>Senha:</strong> ${senha}</p>
+        <p>Bom filme! 🍿 Aproveite sua sessão.</p>
+      `;
+      ingresso.classList.add("show");
+
+      document.getElementById("ultimo-assento").textContent = "Último assento gerado: " + ultimoAssento;
+      document.getElementById("total-gerados").textContent = "Total de ingressos gerados: " + totalGerados;
+    }
+  </script>
+</body>
+</html>
